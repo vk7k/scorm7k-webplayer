@@ -3,6 +3,14 @@ import { CmiStore } from '../core/cmi-store';
 import type { ScormPackageMetadata } from '../types/scorm';
 import { renderIcon } from './icons';
 
+export function formatBytes(bytes: number): string {
+  if (!bytes || bytes === 0) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
+}
+
 export class PlayerView {
   private container: HTMLElement;
   private currentUrl = '';
@@ -49,11 +57,14 @@ export class PlayerView {
       ? 'bg-purple-900/60 text-purple-300 border-purple-700/60'
       : 'bg-sky-900/60 text-sky-300 border-sky-700/60';
 
+    const formattedSize = formatBytes(this.currentMetadata.size);
+    const fileCount = this.currentMetadata.fileCount;
+
     this.container.innerHTML = `
       <div class="flex flex-col h-full bg-slate-950 text-slate-200">
         <!-- Top Navigation Bar -->
         <header class="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between gap-3 shrink-0">
-          <!-- Left: Home & Course Title -->
+          <!-- Left: Home, Version Badge & Course Title -->
           <div class="flex items-center gap-3 min-w-0">
             <button id="btn-back-home" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition" title="Volver al Inicio">
               ${renderIcon('folder', 'w-4 h-4')}
@@ -70,15 +81,24 @@ export class PlayerView {
             </div>
           </div>
 
-          <!-- Middle: Status Badges -->
+          <!-- Middle: Status Badges & Memory Weight Indicator -->
           <div class="hidden lg:flex items-center gap-2">
-            <div id="badge-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
-              <span class="w-2 h-2 rounded-full bg-slate-500"></span>
-              <span id="status-text">Iniciando...</span>
+            <!-- Memory / File Size Badge -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700" title="Tamaño total del paquete en memoria local/IndexedDB">
+              <span class="text-amber-400 font-bold">${formattedSize}</span>
+              <span class="text-slate-500">• ${fileCount} archivos</span>
             </div>
+
+            <!-- Score Badge -->
             <div id="badge-score" class="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
               <span>Puntaje:</span>
               <strong id="score-text" class="text-sky-400">--</strong>
+            </div>
+
+            <!-- SCORM Status Badge -->
+            <div id="badge-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+              <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span id="status-text">Iniciando...</span>
             </div>
           </div>
 
@@ -130,11 +150,15 @@ export class PlayerView {
             </div>
           </main>
 
-          <!-- Right: Tabbed Sidebar (Console / CMI / TOC) -->
+          <!-- Right: Tabbed Sidebar (TOC active by default, Console, CMI) -->
           <aside id="side-panel-wrapper" class="w-80 md:w-96 lg:w-[420px] h-full flex flex-col border-l border-slate-800 bg-slate-900 shrink-0">
-            <!-- Sidebar Tab Buttons -->
+            <!-- Sidebar Tab Buttons: Módulos active by default -->
             <div class="flex items-center bg-slate-950 border-b border-slate-800 p-1 text-xs">
-              <button data-tab="console" class="tab-btn flex-1 py-1.5 text-center font-semibold rounded text-sky-400 bg-slate-900 border border-slate-800 flex items-center justify-center gap-1.5">
+              <button data-tab="toc" class="tab-btn flex-1 py-1.5 text-center font-semibold rounded text-sky-400 bg-slate-900 border border-slate-800 flex items-center justify-center gap-1.5">
+                ${renderIcon('tree', 'w-3.5 h-3.5')}
+                <span>Módulos</span>
+              </button>
+              <button data-tab="console" class="tab-btn flex-1 py-1.5 text-center font-semibold rounded text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5">
                 ${renderIcon('terminal', 'w-3.5 h-3.5')}
                 <span>Consola API</span>
               </button>
@@ -142,17 +166,13 @@ export class PlayerView {
                 ${renderIcon('database', 'w-3.5 h-3.5')}
                 <span>Variables CMI</span>
               </button>
-              <button data-tab="toc" class="tab-btn flex-1 py-1.5 text-center font-semibold rounded text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5">
-                ${renderIcon('tree', 'w-3.5 h-3.5')}
-                <span>Módulos</span>
-              </button>
             </div>
 
             <!-- Tab Content Containers -->
             <div class="flex-1 overflow-hidden relative">
-              <div id="tab-pane-console" class="tab-pane h-full"></div>
+              <div id="tab-pane-toc" class="tab-pane h-full"></div>
+              <div id="tab-pane-console" class="tab-pane h-full hidden"></div>
               <div id="tab-pane-cmi" class="tab-pane h-full hidden"></div>
-              <div id="tab-pane-toc" class="tab-pane h-full hidden"></div>
             </div>
           </aside>
         </div>

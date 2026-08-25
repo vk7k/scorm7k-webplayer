@@ -87,7 +87,7 @@ class ScormApp {
     this.tocDrawer = new TocDrawer(tocPane);
 
     // 6. Setup TOC callback for Multi-SCO switching
-    this.tocDrawer.setManifest(metadata.id, metadata.manifest, (url, _title, _itemId) => {
+    this.tocDrawer.setPackage(metadata, (url, _title, _itemId) => {
       this.playerView.setIframeUrl(url);
     });
   }
