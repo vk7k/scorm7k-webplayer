@@ -2,7 +2,15 @@
 
 Un reproductor y suite de pruebas para paquetes **SCORM 1.2** y **SCORM 2004** diseñado para ser **100% web y ejecutarse completamente en el navegador del cliente**.
 
-No requiere PHP, Python, Node.js ni bases de datos en el servidor. Puede alojarse en cualquier servidor estático: **Nginx**, **Apache**, **GitHub Pages**, **Cloudflare Pages**, **AWS S3**, etc.
+No requiere PHP, Python, Node.js ni bases de datos en el servidor. Puede alojarse en cualquier servidor estático: **Vercel**, **Nginx**, **Apache**, **GitHub Pages**, **Cloudflare Pages**, **AWS S3**, etc.
+
+---
+
+## 🌐 Demo en Vivo
+
+Puedes probar la aplicación en vivo sin instalar nada:
+
+👉 **[https://scorm7k-webplayer.vercel.app](https://scorm7k-webplayer.vercel.app)** *(o accede al proyecto en [Vercel Dashboard](https://vercel.com/vk7ks-projects/scorm7k-webplayer))*
 
 ---
 
@@ -24,7 +32,8 @@ No requiere PHP, Python, Node.js ni bases de datos en el servidor. Puede alojars
   - Botones de acción rápida: *Aprobar*, *Reprobar*, *Reiniciar*.
 - 📂 **Parser de Manifiesto XML (`imsmanifest.xml`)**:
   - Detección automática de versión y árbol de organizaciones.
-  - Soporte para cursos **Multi-SCO** con tabla de contenidos (TOC) interactiva.
+  - Soporte para cursos **Multi-SCO** con tabla de contenidos (TOC) interactiva por defecto.
+  - **Diagnóstico de peso y memoria**: Informa el tamaño total del paquete y su impacto en equipos de bajos recursos.
 - 📱 **Simulador de Resoluciones**:
   - Ajuste al 100%, modo Tablet (1024x768), modo Móvil (390x844) y Pantalla Completa.
 - 👤 **Simulador de Perfiles de Estudiante**:
@@ -37,7 +46,10 @@ No requiere PHP, Python, Node.js ni bases de datos en el servidor. Puede alojars
 
 ## 🚀 Despliegue en Servidores Web
 
-### 1. Compilación Estática
+### 1. Vercel
+Despliega en 1 clic importando el repositorio de GitHub en Vercel. El archivo `vercel.json` incluido optimiza automáticamente las cabeceras del Service Worker.
+
+### 2. Compilación Estática
 ```bash
 npm install
 npm run build
@@ -47,7 +59,7 @@ Esto generará la carpeta `dist/` con:
 - `dist/sw.js`
 - `dist/assets/`
 
-### 2. Nginx
+### 3. Nginx
 Copia el contenido de `dist/` a tu directorio web (ej. `/var/www/scorm7k/`):
 ```nginx
 server {
@@ -62,7 +74,7 @@ server {
 }
 ```
 
-### 3. Apache
+### 4. Apache
 Copia el contenido de `dist/` a `htdocs/` o `/var/www/html/`.
 
 ---
