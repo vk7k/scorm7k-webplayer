@@ -1,6 +1,10 @@
 // Main Application Controller
 import './style.css';
+import { inject } from '@vercel/analytics';
 import { ServiceWorkerBridge } from './core/service-worker-bridge';
+
+// Initialize Vercel Web Analytics
+inject();
 import { Scorm12Engine } from './core/scorm-12-engine';
 import { Scorm2004Engine } from './core/scorm-2004-engine';
 import { CmiStore } from './core/cmi-store';
