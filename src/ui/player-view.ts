@@ -78,6 +78,7 @@ export class PlayerView {
                   ${this.currentMetadata.name}
                 </h1>
               </div>
+              <p class="text-[10px] text-slate-500 truncate hidden sm:block">vibecodeado con ❤ por <a href="https://victormellado.cl" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 hover:underline">vk7k</a> con Antigravity - <a href="https://victormellado.cl" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 hover:underline">victormellado.cl</a></p>
             </div>
           </div>
 

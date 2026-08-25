@@ -36,6 +36,7 @@ export class DropzoneView {
                 SCORM7K <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30">100% Web Player</span>
               </h1>
               <p class="text-xs text-slate-400">Reproductor y depurador SCORM 1.2 & 2004 sin servidor backend</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">vibecodeado con ❤ por <a href="https://victormellado.cl" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">vk7k</a> con Antigravity - <a href="https://victormellado.cl" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 hover:underline">victormellado.cl</a></p>
             </div>
           </div>
 
@@ -232,8 +233,9 @@ export class DropzoneView {
         </main>
 
         <!-- Footer -->
-        <footer class="max-w-6xl mx-auto w-full pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500">
-          SCORM7K Web Player • Herramienta de pruebas SCORM 1.2 & 2004 Client-Side
+        <footer class="max-w-6xl mx-auto w-full pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>SCORM7K Web Player • Herramienta de pruebas SCORM 1.2 & 2004 Client-Side</span>
+          <span class="text-[11px] text-slate-500">vibecodeado con ❤ por <a href="https://victormellado.cl" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">vk7k</a> con Antigravity - <a href="https://victormellado.cl" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 hover:underline">victormellado.cl</a></span>
         </footer>
       </div>
     `;
