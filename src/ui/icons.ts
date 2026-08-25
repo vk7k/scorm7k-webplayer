@@ -1,6 +1,5 @@
-// Lucide Icons Helper for clean rendering
+// Lucide Icons Helper for clean SVG rendering
 import {
-  createElement,
   Upload,
   FolderOpen,
   Play,
@@ -59,9 +58,17 @@ const iconMap: Record<string, any> = {
 };
 
 export function renderIcon(name: string, className = 'w-4 h-4'): string {
-  const icon = iconMap[name];
-  if (!icon) return '';
-  const svgEl = createElement(icon);
-  svgEl.setAttribute('class', className);
-  return svgEl.outerHTML;
+  const iconNodes = iconMap[name];
+  if (!iconNodes || !Array.isArray(iconNodes)) return '';
+
+  const childrenHtml = iconNodes
+    .map(([tag, attrs]: [string, any]) => {
+      const attrEntries = Object.entries(attrs || {})
+        .map(([k, v]) => `${k}="${v}"`)
+        .join(' ');
+      return `<${tag} ${attrEntries}></${tag}>`;
+    })
+    .join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${childrenHtml}</svg>`;
 }
