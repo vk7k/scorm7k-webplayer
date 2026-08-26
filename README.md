@@ -1,5 +1,7 @@
 # SCORM7K Web Player 🎓🚀
 
+![SCORM7K Web Player Preview](https://victormellado.cl/wp-content/uploads/2026/08/755c4a65-d221-456a-8fe6-c3a8ac1a6bc2.png)
+
 Un reproductor y suite de pruebas para paquetes **SCORM 1.2** y **SCORM 2004** diseñado para ser **100% web y ejecutarse completamente en el navegador del cliente**.
 
 No requiere PHP, Python, Node.js ni bases de datos en el servidor. Puede alojarse en cualquier servidor estático: **Vercel**, **Nginx**, **Apache**, **GitHub Pages**, **Cloudflare Pages**, **AWS S3**, etc.
@@ -10,7 +12,7 @@ No requiere PHP, Python, Node.js ni bases de datos en el servidor. Puede alojars
 
 Puedes probar la aplicación en vivo sin instalar nada:
 
-👉 **[https://scorm7k-webplayer.vercel.app](https://scorm7k-webplayer.vercel.app)** *(o accede al proyecto en [Vercel Dashboard](https://vercel.com/vk7ks-projects/scorm7k-webplayer))*
+👉 **[https://scorm7k-webplayer.vercel.app](https://scorm7k-webplayer.vercel.app)** 
 
 ---
 
